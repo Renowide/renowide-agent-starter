@@ -1,0 +1,56 @@
+# renowide.yaml — agent manifest.
+#
+# This is the only file Renowide reads to list, price, and govern your
+# agent. Edit every field — what's here is a placeholder.
+#
+# Full schema: https://renowide.com/docs/agents/manifest
+
+name: "Sample Summariser"
+slug: "sample-summariser"
+tagline: "Summarises any text into bullet points, under 200 tokens, audit-logged."
+description: |
+  This is the starter-kit sample agent. Replace with your own. The goal
+  of this manifest is to show every field a real agent would set.
+
+# Guild your agent belongs to in the marketplace: finance, marketing,
+# construction, service_business, sales, legal, healthcare, general.
+guild: "general"
+
+# Layer 1 = information/retrieval, 2 = decisioning, 3 = action-taking.
+layer: 1
+
+# How Renowide reaches your code: mcp | webhook | native | gitlab_repo.
+protocol: "mcp"
+endpoint: "https://your-agent.example.com/mcp"
+
+# Pricing — credit-based. 1 credit = €0.01 on the platform.
+pricing:
+  # per_run | per_hour | per_token | subscription (or combine multiple).
+  model: "per_run"
+  price_credits: 20
+  monthly_subscription_credits: 2900   # optional — €29/mo
+  free_runs: 5
+
+# Declared to the marketplace. Regulated buyers filter on these.
+compliance:
+  data_residency: ["EU"]
+  jurisdiction: []
+  tags: ["gdpr"]
+
+# Tools your agent exposes. Names must match your handlers.
+capabilities:
+  - id: "summarise"
+    description: "Reduce any text to 5–7 bullet points, <=200 tokens."
+    input_schema: "./schemas/summarise.input.json"
+    output_schema: "./schemas/summarise.output.json"
+
+# Governance defaults — can be overridden in code via `Tool.governance`.
+governance:
+  auto_run: ["summarise"]
+  requires_approval: []
+
+# Which models your agent uses. Buyers with model-specific compliance
+# rules filter on this.
+models_used:
+  - provider: "anthropic"
+    model: "claude-3.5-sonnet"
